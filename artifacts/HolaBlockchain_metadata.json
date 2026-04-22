@@ -1,0 +1,90 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "nouMissatge",
+						"type": "string"
+					}
+				],
+				"name": "actualitzarMissatge",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "obtenirMissatge",
+				"outputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "obtenirPropietari",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/01_HolaBlockchain.sol": "HolaBlockchain"
+		},
+		"evmVersion": "osaka",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/01_HolaBlockchain.sol": {
+			"keccak256": "0x120e41bb1f51224739857fc7fb46ab8111032b2424e35f1d55fe0f2408635f55",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://9074a752af58f77150542aa0970478ad69435332ab6c418384855364ca467134",
+				"dweb:/ipfs/QmTULBBXrbDpyMKt3GgUPitAzDDAJnW3XPbNZrPaV2G5Pv"
+			]
+		}
+	},
+	"version": 1
+}

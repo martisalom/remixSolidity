@@ -1,0 +1,34 @@
+{
+  "contracts/01_HolaBlockchain.sol": {
+    "__sources__": {
+      "contracts/01_HolaBlockchain.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.34;\n\ncontract HolaBlockchain {\n\n    // Variable d'estat per emmagatzemar el missatge\n    string private missatge;\n\n    // Constructor: s'executa al desplegar\n    constructor() {\n        missatge = \"Hola Blockchain!\";\n    }\n\n    // Funció per obtenir el missatge (lectura - gratis)\n    function obtenirMissatge() public view returns (string memory) {\n        return missatge;\n    }\n\n    // Funció per actualitzar el missatge (escriptura - paga gas)\n    function actualitzarMissatge(string memory nouMissatge) public {\n        missatge = nouMissatge;\n    }\n\n    // Funció per obtenir el propietari del contracte\n    function obtenirPropietari() public view returns (address) {\n        return msg.sender;\n    }\n}",
+        "file": "contracts/01_HolaBlockchain.sol"
+      }
+    }
+  },
+  "contracts/1_Storage.sol": {
+    "__sources__": {
+      "contracts/1_Storage.sol": {
+        "content": "// SPDX-License-Identifier: GPL-3.0\n\npragma solidity >=0.8.2 <0.9.0;\n\n/**\n * @title Storage\n * @dev Store & retrieve value in a variable\n * @custom:dev-run-script ./scripts/deploy_with_ethers.ts\n */\ncontract Storage {\n\n    uint256 number;\n\n    /**\n     * @dev Store value in variable\n     * @param num value to store\n     */\n    function store(uint256 num) public {\n        number = num;\n    }\n\n    /**\n     * @dev Return value \n     * @return value of 'number'\n     */\n    function retrieve() public view returns (uint256){\n        return number;\n    }\n}",
+        "file": "contracts/1_Storage.sol"
+      }
+    }
+  },
+  "contracts/02_Exercici2.sol": {
+    "__sources__": {
+      "contracts/02_Exercici2.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\ncontract DadesPersonals {\n\n    // Variables d'estat\n    string public nom;\n    uint256 public edat;\n    address public propietari;\n    bool public verificat;\n\n    // Constructor amb paràmetres\n    constructor(string memory _nom, uint256 _edat) {\n        nom = _nom;\n        edat = _edat;\n        propietari = msg.sender;\n        verificat = false;\n    }\n\n    // Funció per verificar les dades\n    function verificar() public {\n        verificat = true;\n    }\n\n    // Funció per actualitzar l'edat\n    function actualitzarEdat(uint256 novaEdat) public {\n        require(novaEdat > 0, \"L'edat ha de ser major que 0\");\n        require(novaEdat < 150, \"L'edat no pot ser tan alta\");\n        edat = novaEdat;\n    }\n\n    // Funció per obtenir totes les dades\n    function obtenirDadesCompletes() public view returns (\n        string memory,\n        uint256,\n        address,\n        bool\n    ) {\n        return (nom, edat, propietari, verificat);\n    }\n\n    // Funció pure per calcular anys fins als 100\n    function anysFins100() public view returns (uint256) {\n        if (edat >= 100) {\n            return 0;\n        }\n        return 100 - edat;\n    }\n}",
+        "file": "contracts/02_Exercici2.sol"
+      }
+    }
+  },
+  "contracts/03_Calculadora.sol": {
+    "__sources__": {
+      "contracts/03_Calculadora.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\ncontract CalculadoraBasica {\n\n    uint256 public ultimResultat;\n    uint256 public historialOperacions;\n\n    // Sumar\n   function sumar(uint256 a, uint256 b) public  returns (uint256){\n\n        historialOperacions = historialOperacions +1;\n        ultimResultat = a + b;\n\n        return a + b;\n   }\n\n   // Restar\n   function restar(uint256 a, uint256 b) public returns (uint256) {\n        require(a > b, \"A es menor a B\");\n\n        historialOperacions = historialOperacions + 1;\n        ultimResultat = a - b;\n\n        return ultimResultat;\n    }\n\n   // Multiplicar\n   function multiplicar(uint256 a, uint256 b) public returns (uint256){\n    \n        historialOperacions = historialOperacions +1;\n        ultimResultat = a * b;\n\n        return a * b;\n   }\n\n   // Obtenir l'historial de les operacions\n   function obtenirHistorial() public view  returns (uint256){\n\n        return historialOperacions;\n   }\n\n   // Obtnim l'últim resultat\n   function obtenirUltimResultat() public view  returns (uint256){\n\n        return ultimResultat;\n   }\n\n   // Resetea l'historial i la darrera operació a 0\n   function resetear() public {\n\n        historialOperacions = 0;\n        ultimResultat = 0;\n   }\n        \n}",
+        "file": "contracts/03_Calculadora.sol"
+      }
+    }
+  }
+}
