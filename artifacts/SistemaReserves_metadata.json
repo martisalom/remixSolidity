@@ -1,0 +1,475 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "espaiId",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "nom",
+						"type": "string"
+					}
+				],
+				"name": "EspaiCreat",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "reservaId",
+						"type": "uint256"
+					}
+				],
+				"name": "ReservaCancelada",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "reservaId",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "espaiId",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "usuari",
+						"type": "address"
+					}
+				],
+				"name": "ReservaFeta",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "admin",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "reservaId",
+						"type": "uint256"
+					}
+				],
+				"name": "cancellarReserva",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "nom",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "capacitat",
+						"type": "uint256"
+					}
+				],
+				"name": "crearEspai",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "espais",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "id",
+						"type": "uint256"
+					},
+					{
+						"internalType": "string",
+						"name": "nom",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "capacitat",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "disponible",
+						"type": "bool"
+					},
+					{
+						"internalType": "address",
+						"name": "propietari",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "llistaEspaisIds",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "espaiId",
+						"type": "uint256"
+					}
+				],
+				"name": "obtenirEspai",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "uint256",
+								"name": "id",
+								"type": "uint256"
+							},
+							{
+								"internalType": "string",
+								"name": "nom",
+								"type": "string"
+							},
+							{
+								"internalType": "uint256",
+								"name": "capacitat",
+								"type": "uint256"
+							},
+							{
+								"internalType": "bool",
+								"name": "disponible",
+								"type": "bool"
+							},
+							{
+								"internalType": "address",
+								"name": "propietari",
+								"type": "address"
+							}
+						],
+						"internalType": "struct SistemaReserves.Espai",
+						"name": "",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "obtenirEspaisDisponibles",
+				"outputs": [
+					{
+						"internalType": "uint256[]",
+						"name": "ids",
+						"type": "uint256[]"
+					},
+					{
+						"internalType": "string[]",
+						"name": "noms",
+						"type": "string[]"
+					},
+					{
+						"internalType": "uint256[]",
+						"name": "capacitats",
+						"type": "uint256[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "reservaId",
+						"type": "uint256"
+					}
+				],
+				"name": "obtenirReserva",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "uint256",
+								"name": "id",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "espaiId",
+								"type": "uint256"
+							},
+							{
+								"internalType": "address",
+								"name": "usuari",
+								"type": "address"
+							},
+							{
+								"internalType": "uint256",
+								"name": "dataInici",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "dataFi",
+								"type": "uint256"
+							},
+							{
+								"internalType": "bool",
+								"name": "activa",
+								"type": "bool"
+							}
+						],
+						"internalType": "struct SistemaReserves.Reserva",
+						"name": "",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "obtenirReservesUsuari",
+				"outputs": [
+					{
+						"internalType": "uint256[]",
+						"name": "",
+						"type": "uint256[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "espaiId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "diesReserva",
+						"type": "uint256"
+					}
+				],
+				"name": "reservarEspai",
+				"outputs": [],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "reserves",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "id",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "espaiId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "usuari",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "dataInici",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "dataFi",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "activa",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "reservesPerUsuari",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "retirarFons",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "tarifaDiaria",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "totalEspais",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "totalReserves",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/04_SistemaReserves.sol": "SistemaReserves"
+		},
+		"evmVersion": "osaka",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/04_SistemaReserves.sol": {
+			"keccak256": "0xd0e3ad43cb54d6b8073e4a9babd8af83c52155428cb29f59ca61f15dd1c66795",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://aebc88b17f977441fc3c40f8c8dcf4aab6b0290cb2c02d3d0b45914f65248dcd",
+				"dweb:/ipfs/QmSyA7yNZkZEi5iJ2yeeSouGQqoawq926VVSt7z7A3XA4y"
+			]
+		}
+	},
+	"version": 1
+}
